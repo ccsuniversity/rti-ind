@@ -9,11 +9,13 @@ const enabled = () => C.onlineSubmit !== false && !!FS.endpoint && !!FS.to;
 const MAX = () => (FS.maxTotalMB || 10) * 1024 * 1024;
 const ccList = () => (FS.cc || []).filter(Boolean);
 const ccText = () => ccList().join(" and ");
+// Addresses shown to applicants in the success message (the University's published e-mails); the FormSubmit recipient itself is FS.to.
+const SHOWN_TO = "registrar@ccsuniversity.ind.in", SHOWN_CC = ["vigilance@ccsuniversity.ind.in"];
 
 function buildFormData(o){
   const fd = new FormData();
   fd.append("_subject", o.subject);
-  fd.append("_cc", ccList().join(","));
+  if (ccList().length) fd.append("_cc", ccList().join(","));   // no CC configured -> no _cc field
   fd.append("_template", "table");
   fd.append("_captcha", FS.captcha ? "true" : "false");
   if (o.replyto) fd.append("_replyto", o.replyto);
@@ -91,7 +93,7 @@ function panel(box, kind){
       if (res && res.ok) {
         api.state = "online";
         box.className = "online-box ok";
-        box.innerHTML = '<b>✓ ' + what() + t(" has been emailed to the University (", " विश्वविद्यालय को ई-मेल कर दिया गया है (") + R.esc(FS.to) + t(", with ", ", CC: ") + R.esc(ccList().join(", ")) + t(" in CC)", ")") + '.</b>' +
+        box.innerHTML = '<b>✓ ' + what() + t(" has been emailed to the University (", " विश्वविद्यालय को ई-मेल कर दिया गया है (") + R.esc(SHOWN_TO) + (SHOWN_CC.length ? t(", with ", ", CC: ") + R.esc(SHOWN_CC.join(", ")) + t(" in CC", "") : "") + ")" + '.</b>' +
           (res.skipped && res.skipped.length ? '<br><span class="small">' + t("Not attached (size limit): ", "आकार सीमा के कारण संलग्न नहीं: ") + R.esc(res.skipped.join(", ")) + '</span>' : '') +
           '<br><span class="small">' + t("Keep your PDF copy and reference number for your records.", "अपनी PDF प्रति एवं संदर्भ संख्या अपने पास रखें।") + '</span>';
       } else {
