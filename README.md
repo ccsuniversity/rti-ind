@@ -1,7 +1,9 @@
 <p align="center"><img src="assets/img/ccsu-seal-192.png" width="110" alt="CCSU seal"></p>
 <h1 align="center">Online RTI & Document Verification Portal · Chaudhary Charan Singh University, Meerut</h1>
 <p align="center"><b>चौधरी चरण सिंह विश्वविद्यालय, मेरठ — ऑनलाइन आरटीआई एवं दस्तावेज़ सत्यापन पोर्टल</b><br><i>यत्र सत्यस्य परमं निधानम्</i></p>
-<p align="center"><a href="https://ccsuniversity.github.io/rti-ind/"><b>▶ Open the live portal</b></a> · <a href="https://www.ccsuniversity.ind.in">ccsuniversity.ind.in</a> · <a href="https://verification.ccsuniversity.ind.in">verification.ccsuniversity.ind.in</a> · <a href="https://ccsuniversityweb.com">Result Portal</a></p>
+<p align="center"><a href="https://ccsuniversity.github.io/rti-ind/"><b>▶ Live site: https://ccsuniversity.github.io/rti-ind/</b></a> · <a href="https://www.ccsuniversity.ind.in">ccsuniversity.ind.in</a> · <a href="https://verification.ccsuniversity.ind.in">verification.ccsuniversity.ind.in</a> · <a href="https://ccsuniversityweb.com">Result Portal</a></p>
+
+> **Live site (ind.in version):** https://ccsuniversity.github.io/rti-ind/
 
 A fully static, bilingual (English / हिन्दी) portal for filing **Right to Information (RTI) applications** and **First Appeals** to Chaudhary Charan Singh University (CCSU), Meerut, under the RTI Act, 2005, plus a **Document Verification** section for marksheets, degrees, transcripts and WES. It runs on **GitHub Pages** with no backend, database or sign-up. One-click online submission is relayed to the University's e-mail by [FormSubmit](https://formsubmit.co) (no account or keys).
 
@@ -18,14 +20,14 @@ A fully static, bilingual (English / हिन्दी) portal for filing **Rig
 
 **Reactive form features:** live validation with inline errors and green checks; Next/Submit stay disabled until the step is valid; an animated stepper; conditional fields (organisation name, permanent address, UP district dropdown, "Other" department); instant PDF type and size checks (supporting doc ≤ 2 MB); Aadhaar optional, with a Verhoeff checksum when filled; a live 3000-character counter with a soft 500-word tip; a fee box (Rs 390/-) and live summary; a full review with **Edit** links; an autosaved draft with a **Resume draft** banner; and an English/Hindi toggle that is remembered across pages.
 
-**On submit** the browser generates a reference number (`CCSU/RTI/YYYY/MMDD####`, appeals `CCSU/RTI/FA/…`, verification `CCSU/VER/…`) and a PDF (an acknowledgement slip plus the full application, titled "Application under the RTI Act, 2005") using a locally vendored [jsPDF 4.2.1](assets/js/vendor/) (MIT). It then offers **Download PDF** and a prefilled **mailto:** draft. A copy is kept in `localStorage`. Verification e-mails go to registrar@ccsuniversity.ind.in for general requests, and to vigilance@ccsuniversity.ind.in and ccsu.vigilance@ccsuniversity.ind.in for WES.
+**On submit** the browser generates a reference number (`CCSU/RTI/YYYY/MMDD####`, appeals `CCSU/RTI/FA/…`, verification `CCSU/VER/…`) and a PDF (an acknowledgement slip plus the full application, titled "Application under the RTI Act, 2005") using a locally vendored [jsPDF 4.2.1](assets/js/vendor/) (MIT). It then offers **Download PDF** and a prefilled **mailto:** draft. A copy is kept in `localStorage`. Verification e-mails go to registrar@ccsuniversity.ind.in for general requests, and to vigilance@ccsuniversity.ind.in for WES.
 
 ## One-click online submission (FormSubmit)
 
 The buttons **Submit RTI online**, **Submit First Appeal online** and **Submit verification request online** send the submission straight to the University:
 
-- The browser builds a `multipart/form-data` POST to `https://formsubmit.co/registrar@ccsuniversity.ind.in` containing the form fields (readable labels), `_subject` (e.g. `Online RTI Application – CCSU/RTI/2026/XXXXXXXX`), `_cc=vigilance@ccsuniversity.ind.in,ccsu.vigilance@ccsuniversity.ind.in`, `_template=table`, `_captcha=false`, `_replyto=<applicant e-mail>`, an empty honeypot `_honey`, `_url`, and the generated PDF as `attachment`. On the RTI form the uploaded supporting PDF (max 2 MB) is attached too. First Appeals and verification requests (general and WES) also go to registrar@ with both vigilance addresses in CC. The Document Verification form has upload fields: **Marksheet (compulsory)**, Degree (optional), Other letters / documents (optional, multiple files) and **Payment receipt for Rs 390/- (compulsory)**. Files must be PDF, JPG or PNG, at most 2 MB each and 8 MB for all uploads together; they are kept on the device across refreshes (IndexedDB), attached to the e-mail with the summary PDF, and their filenames are listed in both the e-mail ("Attached Files") and the summary PDF.
-- The random reference number, the automatic PDF download and the acknowledgement page are unchanged. The acknowledgement shows a spinner while sending, then either “Your RTI has been emailed to the University (registrar@, with vigilance@ and ccsu.vigilance@ in CC)” or an error with **Retry online submission**. The pre-filled **Email** (mailto) button stays as a fallback.
+- The browser builds a `multipart/form-data` POST to `https://formsubmit.co/registrar@ccsuniversity.ind.in` containing the form fields (readable labels), `_subject` (e.g. `Online RTI Application – CCSU/RTI/2026/XXXXXXXX`), `_cc=vigilance@ccsuniversity.ind.in`, `_template=table`, `_captcha=false`, `_replyto=<applicant e-mail>`, an empty honeypot `_honey`, `_url`, and the generated PDF as `attachment`. On the RTI form the uploaded supporting PDF (max 2 MB) is attached too. First Appeals and verification requests (general and WES) also go to registrar@ with vigilance@ in CC. The Document Verification form has upload fields: **Marksheet (compulsory)**, Degree (optional), Other letters / documents (optional, multiple files) and **Payment receipt for Rs 390/- (compulsory)**. Files must be PDF, JPG or PNG, at most 2 MB each and 8 MB for all uploads together; they are kept on the device across refreshes (IndexedDB), attached to the e-mail with the summary PDF, and their filenames are listed in both the e-mail ("Attached Files") and the summary PDF.
+- The random reference number, the automatic PDF download and the acknowledgement page are unchanged. The acknowledgement shows a spinner while sending, then either “Your RTI has been emailed to the University (registrar@, with vigilance@ in CC)” or an error with **Retry online submission**. The pre-filled **Email** (mailto) button stays as a fallback.
 - **My Applications** (and the verification list) shows **Submitted online**, **Online submission failed** or **Draft email only** for each item.
 - Why the standard endpoint and not `/ajax/`: FormSubmit's AJAX endpoint is reported not to deliver file attachments, while the standard endpoint does and returns a readable response cross-origin.
 - **Attachment limit:** FormSubmit allows several files per submission, but all attachments together must not exceed **10 MB** ([FormSubmit documentation](https://formsubmit.co/documentation)). The generated PDF is about 0.3 MB and supporting uploads are limited to 2 MB by the form, so normal submissions stay far below this. If attachments would exceed the limit, the extra uploaded files are left out and the e-mail says so.
@@ -51,7 +53,7 @@ Edit only this file. Keep the quotes, and leave a value `""` until it is notifie
 | `onlineSubmit` | `true` | `false` turns off online submission (PDF + mailto only) |
 | `formSubmit.endpoint` | `https://formsubmit.co/` | FormSubmit endpoint |
 | `formSubmit.to` | `registrar@ccsuniversity.ind.in` | Recipient of online submissions |
-| `formSubmit.cc` | vigilance@, ccsu.vigilance@ | CC list for online submissions |
+| `formSubmit.cc` | vigilance@ | CC list for online submissions |
 | `formSubmit.captcha` | `false` | `true` adds FormSubmit's reCAPTCHA page |
 | `formSubmit.maxTotalMB` | `10` | FormSubmit attachment limit |
 
@@ -59,7 +61,7 @@ Edit only this file. Keep the quotes, and leave a value `""` until it is notifie
 GitHub Pages serves this repo from the `main` branch, root folder (`.nojekyll` included). There is no build step, so a push to `main` goes live within about a minute. To preview locally, run `python3 -m http.server` in the parent folder and open `http://localhost:8000/rti-ind/`. PDF generation needs http(s), not `file://`.
 
 ## Privacy
-Drafts and saved copies stay in the applicant's browser (`localStorage`). When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are relayed through FormSubmit (formsubmit.co) to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
+Drafts and saved copies stay in the applicant's browser (`localStorage`). This ind.in version uses its own browser storage (keys starting `ccsu_rtiind_` and the IndexedDB database `ccsu_rtiind_files_v1`), separate from the original portal at https://ccsuniversity.github.io/rti/, even though both are served from ccsuniversity.github.io. When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are relayed through FormSubmit (formsubmit.co) to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
 
 ## Sources
 | Fact used in the portal | Source |
@@ -74,10 +76,10 @@ This portal helps applicants prepare their requests. It does not replace the sta
 
 
 ## Contact e-mails
-The portal shows only the University's three e-mail IDs, as a labelled list in the footer, on the Staff page and on the Document Verification page:
+The portal shows only the University's two e-mail IDs, as a labelled list in the footer, on the Staff page and on the Document Verification page:
 
 - **Registrar:** registrar@ccsuniversity.ind.in (RTI applications, appeals and general verification)
-- **Vigilance:** vigilance@ccsuniversity.ind.in, ccsu.vigilance@ccsuniversity.ind.in (WES verification; both in CC on online submissions)
+- **Vigilance:** vigilance@ccsuniversity.ind.in (WES verification; in CC on online submissions)
 
 The header seal and university name, the **Main Website / मुख्य वेबसाइट** links in the top bar and nav, and the footer link all go to the main website, https://www.ccsuniversity.ind.in. External links open in a new tab.
 

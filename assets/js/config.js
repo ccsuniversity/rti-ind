@@ -20,7 +20,7 @@ window.CCSU_RTI_CONFIG = {
     title: "Public Information Officer (PIO), CCS University",
     name: "",          // e.g. officer's name as notified  (TO BE FILLED)
     designation: "",   // e.g. Deputy Registrar           (TO BE FILLED)
-    email: "",         // leave "" to use rtiEmail (only one of the three university e-mails: registrar@, vigilance@ or ccsu.vigilance@)
+    email: "",         // leave "" to use rtiEmail (only one of the two university e-mails: registrar@ or vigilance@)
     phone: "",
     address: "Office of the Registrar, Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004"
   },
@@ -30,7 +30,7 @@ window.CCSU_RTI_CONFIG = {
     title: "First Appellate Authority, CCS University",
     name: "",          // (TO BE FILLED)
     designation: "",   // (TO BE FILLED)
-    email: "",         // leave "" to use rtiEmail (only one of the three university e-mails: registrar@, vigilance@ or ccsu.vigilance@)
+    email: "",         // leave "" to use rtiEmail (only one of the two university e-mails: registrar@ or vigilance@)
     phone: "",
     address: "Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004"
   },
@@ -55,7 +55,7 @@ window.CCSU_RTI_CONFIG = {
   formSubmit: {
     endpoint: "https://formsubmit.co/",          // standard endpoint (supports file attachments); the recipient is appended
     to: "registrar@ccsuniversity.ind.in",            // RTI applications, First Appeals and verification requests are sent here
-    cc: ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"],   // CC on every online submission
+    cc: ["vigilance@ccsuniversity.ind.in"],   // CC on every online submission
     captcha: false,                              // false = no reCAPTCHA page (one-click). FormSubmit recommends keeping it on against spam.
     maxTotalMB: 10,                              // FormSubmit limit: all attachments together must not exceed 10 MB
     timeoutMs: 180000,

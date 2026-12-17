@@ -6,9 +6,9 @@
 "use strict";
 const R = window.RTI; if (!R) return;
 const $ = R.$, $$ = R.$$, t = R.t;
-const REG = "registrar@ccsuniversity.ind.in", CC = ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"];
+const REG = "registrar@ccsuniversity.ind.in", CC = ["vigilance@ccsuniversity.ind.in"];
 const SITE = "https://ccsuniversity.github.io/rti-ind/";
-const EK = "ccsu_rti_emailstep_v1";
+const EK = "ccsu_rtiind_emailstep_v1";
 const bi = (en, hi) => '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>';
 const esc = R.esc;
 const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -19,7 +19,7 @@ const getES = ref => loadES()[ref] || { clicked: false, confirmed: false };
 function setES(ref, patch){ const all = loadES(); all[ref] = Object.assign({ clicked: false, confirmed: false }, all[ref] || {}, patch); try { localStorage.setItem(EK, JSON.stringify(all)); } catch (e) {} }
 const isDone = ref => !!getES(ref).confirmed;
 
-const STORES = { rti: "ccsu_rti_apps_v1", appeal: "ccsu_rti_appeals_v1", verify: "ccsu_rti_verif_v1" };
+const STORES = { rti: "ccsu_rtiind_apps_v1", appeal: "ccsu_rtiind_appeals_v1", verify: "ccsu_rtiind_verif_v1" };
 const lsAll = k => { try { return JSON.parse(localStorage.getItem(k) || "[]") || []; } catch (e) { return []; } };
 function findRec(kind, ref){ return lsAll(STORES[kind]).find(x => x && x.ref === ref) || null; }
 
@@ -353,7 +353,7 @@ function decorateLists(){
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-es-open]"); if (!a) return;
-  try { const k = a.dataset.esKind; const key = "ccsu_rti_lastack_v1"; const cur = JSON.parse(localStorage.getItem(key) || "{}") || {}; cur[k] = a.dataset.esOpen; localStorage.setItem(key, JSON.stringify(cur)); } catch (err) {}
+  try { const k = a.dataset.esKind; const key = "ccsu_rtiind_lastack_v1"; const cur = JSON.parse(localStorage.getItem(key) || "{}") || {}; cur[k] = a.dataset.esOpen; localStorage.setItem(key, JSON.stringify(cur)); } catch (err) {}
 });
 
 /* ---------------- upload helpers: compression + previews ---------------- */

@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/ccsu-seal-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>try{document.documentElement.setAttribute("data-lang",localStorage.getItem("ccsu_rti_lang")||"en")}catch(e){}</script>
+<script>try{document.documentElement.setAttribute("data-lang",localStorage.getItem("ccsu_rtiind_lang")||"en")}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -59,7 +59,7 @@
 <li><span class="en"><b>Shared computer?</b> Delete your saved items from My Applications, or clear this site's data in your browser, when you finish.</span><span class="hi" lang="hi"><b>साझा कंप्यूटर?</b> कार्य पूर्ण होने पर “मेरे आवेदन” से अपनी प्रविष्टियाँ हटाएँ या ब्राउज़र में इस साइट का डेटा साफ़ करें।</span></li>
 </ul>
 <div class="btn-row"><button class="btn maroon" type="button" id="wipeAll"><span class="en">Delete all data saved by this portal in this browser</span><span class="hi" lang="hi">इस ब्राउज़र में पोर्टल का सारा डेटा हटाएँ</span></button></div>
-<script>document.getElementById("wipeAll").addEventListener("click",function(){if(!confirm("Delete all drafts, applications and appeals saved in this browser?"))return;["ccsu_rti_apps_v1","ccsu_rti_appeals_v1","ccsu_rti_draft_v1"].forEach(function(k){localStorage.removeItem(k)});RTI.toast("All portal data deleted from this browser");});</script>
+<script>document.getElementById("wipeAll").addEventListener("click",function(){if(!confirm("Delete all drafts, applications and appeals saved in this browser?"))return;["ccsu_rtiind_apps_v1","ccsu_rtiind_appeals_v1","ccsu_rtiind_draft_v1"].forEach(function(k){localStorage.removeItem(k)});RTI.toast("All portal data deleted from this browser");});</script>
 </div>
 </div></main>
 <footer class="site"><div class="container">
@@ -74,7 +74,7 @@
   <div><h4><span class="en">University websites & contact</span><span class="hi" lang="hi">विश्वविद्यालय वेबसाइट एवं संपर्क</span></h4><ul>
     <li><a href="https://www.ccsuniversity.ind.in" target="_blank" rel="noopener">www.ccsuniversity.ind.in</a> <span class="small">(<span class="en">Official Website</span><span class="hi" lang="hi">आधिकारिक वेबसाइट</span>)</span></li>
     <li><b><span class="en">Registrar</span><span class="hi" lang="hi">कुलसचिव</span>:</b> <a href="mailto:registrar@ccsuniversity.ind.in">registrar@ccsuniversity.ind.in</a></li>
-    <li><b><span class="en">Vigilance</span><span class="hi" lang="hi">सतर्कता</span>:</b> <a href="mailto:vigilance@ccsuniversity.ind.in">vigilance@ccsuniversity.ind.in</a>, <a href="mailto:ccsu.vigilance@ccsuniversity.ind.in">ccsu.vigilance@ccsuniversity.ind.in</a></li></ul></div>
+    <li><b><span class="en">Vigilance</span><span class="hi" lang="hi">सतर्कता</span>:</b> <a href="mailto:vigilance@ccsuniversity.ind.in">vigilance@ccsuniversity.ind.in</a></li></ul></div>
 </div>
 <div class="f-credit"><div class="container"><span class="en">Developed and maintained by: The Department of Computer Science &amp; Engineering (CSE) at <a href="https://ccsuscriet.com/" target="_blank" rel="noopener">Sir Chhotu Ram Institute of Engineering &amp; Technology (SCRIET)</a>, a constituent engineering institute of Chaudhary Charan Singh University (CCSU), Meerut.</span><span class="hi" lang="hi">विकसित एवं अनुरक्षित: कंप्यूटर साइंस एंड इंजीनियरिंग (CSE) विभाग, <a href="https://ccsuscriet.com/" target="_blank" rel="noopener">सर छोटू राम इंस्टीट्यूट ऑफ इंजीनियरिंग एंड टेक्नोलॉजी (SCRIET)</a>, चौधरी चरण सिंह विश्वविद्यालय (CCSU), मेरठ का एक अंगीभूत इंजीनियरिंग संस्थान।</span></div></div>
 <div class="f-bottom"><div class="container"><span>© 2026 Chaudhary Charan Singh University, Meerut. All rights reserved.</span><span><a href="privacy.html"><span class="en">Privacy</span><span class="hi" lang="hi">गोपनीयता</span></a> · <a href="staff.html"><span class="en">Staff</span><span class="hi" lang="hi">कर्मचारी</span></a></span></div></div>

@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const R = window.RTI, t = R.t;
-const DB = "ccsu_rti_files_v1", STORE = "files";
+const DB = "ccsu_rtiind_files_v1", STORE = "files";
 let dbp = null;
 function db(){
   if (dbp) return dbp;
@@ -59,7 +59,7 @@ function fileChip(okEl, name, size, onRemove){
 }
 
 /* last acknowledgement (so a refresh of the acknowledgement page still shows it) */
-const ACK = "ccsu_rti_lastack_v1";
+const ACK = "ccsu_rtiind_lastack_v1";
 const LastAck = {
   get(kind){ try { const o = JSON.parse(localStorage.getItem(ACK) || "{}"); return o[kind] || null; } catch (e) { return null; } },
   set(kind, ref){ try { const o = JSON.parse(localStorage.getItem(ACK) || "{}"); o[kind] = ref; localStorage.setItem(ACK, JSON.stringify(o)); } catch (e) {} },

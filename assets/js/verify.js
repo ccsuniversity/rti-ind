@@ -3,10 +3,10 @@
 "use strict";
 const R = window.RTI, $ = R.$, $$ = R.$$, t = R.t;
 const form = $("#verForm"); if (!form) return;
-const KEY = "ccsu_rti_verif_v1";
+const KEY = "ccsu_rtiind_verif_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) { return []; } };
 const saveAll = v => localStorage.setItem(KEY, JSON.stringify(v));
-const FEE = 390, REG = "registrar@ccsuniversity.ind.in", WES = ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"];
+const FEE = 390, REG = "registrar@ccsuniversity.ind.in", WES = ["vigilance@ccsuniversity.ind.in"];
 const DOCS = { marksheet: "Marksheet", degree: "Degree", transcript: "Transcript" };
 const touched = new Set(), btn = $("#verSubmit");
 const F = n => form.querySelector('[name="' + n + '"]');
@@ -154,7 +154,7 @@ async function buildPdf(v){
   P.kv([["Summary PDF", R.pdfName(v.ref)]].concat((v.files || []).map(f => [f.label, f.name + " (" + fmtKB(f.size) + ")"])));
   if (!(v.files || []).length) P.p("No files attached.", { size: 9 });
   P.h2("4. Where to send");
-  if (v.purpose === "wes") P.p("WES: e-mail the transcript, degree and academic records request form to vigilance@ccsuniversity.ind.in and ccsu.vigilance@ccsuniversity.ind.in. Electronic transmission is the preferred method of receiving documents from CCSU.");
+  if (v.purpose === "wes") P.p("WES: e-mail the transcript, degree and academic records request form to vigilance@ccsuniversity.ind.in. Electronic transmission is the preferred method of receiving documents from CCSU.");
   else { P.p("Send hard copies of the attested documents to: The Registrar, CCS University, Meerut-250004, Uttar Pradesh.");
     P.p("E-mail degree and marksheet requests to registrar@ccsuniversity.ind.in."); }
   P.p("Share the payment details along with the documents to be verified.", { size: 9 });
@@ -231,7 +231,7 @@ async function sendOnline(v, doc){
 }
 if (R.online && R.online.enabled()) btn.innerHTML = '<span class="en">Submit verification request online</span><span class="hi" lang="hi">सत्यापन अनुरोध ऑनलाइन जमा करें</span>';
 /* ---------- refresh-proof draft ---------- */
-const DF = R.drafts, VDK = "ccsu_rti_verif_draft_v1";
+const DF = R.drafts, VDK = "ccsu_rtiind_verif_draft_v1";
 let verSubmitted = false, verDirty = false, verSaveT = null;
 const verPill = document.createElement("p"); verPill.className = "saved-pill"; verPill.id = "verSavedPill"; verPill.setAttribute("aria-live", "polite");
 btn.closest(".btn-row").insertAdjacentElement("afterend", verPill);

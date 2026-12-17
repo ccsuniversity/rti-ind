@@ -4,7 +4,7 @@
 const C = window.CCSU_RTI_CONFIG;
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
-const KEYS = { apps:"ccsu_rti_apps_v1", appeals:"ccsu_rti_appeals_v1", draft:"ccsu_rti_draft_v1", lang:"ccsu_rti_lang" };
+const KEYS = { apps:"ccsu_rtiind_apps_v1", appeals:"ccsu_rtiind_appeals_v1", draft:"ccsu_rtiind_draft_v1", lang:"ccsu_rtiind_lang" };
 
 /* ---------- language ---------- */
 function getLang(){ try{ return localStorage.getItem(KEYS.lang) || "en"; }catch(e){ return "en"; } }
@@ -58,7 +58,7 @@ function makeRef(prefix){
   const y = new Date().getFullYear();
   const used = new Set();
   try {
-    for (const k of ["ccsu_rti_apps_v1", "ccsu_rti_appeals_v1", "ccsu_rti_verif_v1"]) (JSON.parse(localStorage.getItem(k) || "[]") || []).forEach(x => x && x.ref && used.add(String(x.ref).toUpperCase()));
+    for (const k of ["ccsu_rtiind_apps_v1", "ccsu_rtiind_appeals_v1", "ccsu_rtiind_verif_v1"]) (JSON.parse(localStorage.getItem(k) || "[]") || []).forEach(x => x && x.ref && used.add(String(x.ref).toUpperCase()));
   } catch (e) {}
   for (let tries = 0; tries < 50; tries++) {
     const buf = new Uint8Array(7); crypto.getRandomValues(buf);

@@ -45,9 +45,9 @@ function lookup(ref){
   const p = R.parseRef(ref);
   const app = R.Store.apps().find(x => same(x.ref, ref)) || (p.kind === "rti" && R.Store.findApp(p.ref));
   if (app) { lastLookup = { type: "app", ref: app.ref }; out.innerHTML = card(app); history.replaceState(null, "", "?ref=" + encodeURIComponent(app.ref)); return; }
-  const ap = lsAll("ccsu_rti_appeals_v1").find(x => same(x.ref, ref) || same(x.ref, p.ref));
+  const ap = lsAll("ccsu_rtiind_appeals_v1").find(x => same(x.ref, ref) || same(x.ref, p.ref));
   if (ap) { lastLookup = { type: "appeal", ref: ap.ref }; out.innerHTML = otherCard("appeal", ap); return; }
-  const v = lsAll("ccsu_rti_verif_v1").find(x => same(x.ref, ref) || same(x.ref, p.ref));
+  const v = lsAll("ccsu_rtiind_verif_v1").find(x => same(x.ref, ref) || same(x.ref, p.ref));
   if (v) { lastLookup = { type: "verify", ref: v.ref }; out.innerHTML = otherCard("verify", v); return; }
   if (p.ok) {
     lastLookup = { type: "sent", ref: p.ref };

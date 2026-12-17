@@ -103,7 +103,7 @@ async function sendOnline(ap, doc){
 }
 if (R.online && R.online.enabled()) btn.innerHTML = '<span class="en">Submit First Appeal online</span><span class="hi" lang="hi">प्रथम अपील ऑनलाइन जमा करें</span>';
 /* ---------- refresh-proof draft ---------- */
-const DF = R.drafts, ADK = "ccsu_rti_appeal_draft_v1";
+const DF = R.drafts, ADK = "ccsu_rtiind_appeal_draft_v1";
 let apSubmitted = false, apDirty = false, apSaveT = null;
 const apPill = document.createElement("p"); apPill.className = "saved-pill"; apPill.id = "appealSavedPill"; apPill.setAttribute("aria-live", "polite");
 btn.closest(".btn-row").insertAdjacentElement("afterend", apPill);
