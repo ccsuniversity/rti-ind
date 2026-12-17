@@ -1,0 +1,70 @@
+/*
+ * ============================================================================
+ *  CCSU ONLINE RTI PORTAL  —  CONFIGURATION
+ *  Edit ONLY this file to set officer details, the RTI e-mail and fee payment.
+ *  Leave a value as "" (empty) if it is not yet notified; the portal will then
+ *  show the generic designation text instead. Never put personal data of
+ *  applicants here.
+ * ============================================================================
+ */
+window.CCSU_RTI_CONFIG = {
+  universityName: "Chaudhary Charan Singh University, Meerut",
+  universityNameHi: "चौधरी चरण सिंह विश्वविद्यालय, मेरठ",
+  address: "Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004",
+
+  // E-mail to which applicants send their generated application / appeal (mailto).
+  rtiEmail: "registrar@ccsuniversity.ac",
+
+  // ---- Public Information Officer (fill from the University's notified list) ----
+  pio: {
+    title: "Public Information Officer (PIO), CCS University",
+    name: "",          // e.g. officer's name as notified  (TO BE FILLED)
+    designation: "",   // e.g. Deputy Registrar           (TO BE FILLED)
+    email: "",         // leave "" to use rtiEmail (only one of the three university e-mails: registrar@, vigilance@ or ccsu.vigilance@)
+    phone: "",
+    address: "Office of the Registrar, Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004"
+  },
+
+  // ---- First Appellate Authority ----
+  faa: {
+    title: "First Appellate Authority, CCS University",
+    name: "",          // (TO BE FILLED)
+    designation: "",   // (TO BE FILLED)
+    email: "",         // leave "" to use rtiEmail (only one of the three university e-mails: registrar@, vigilance@ or ccsu.vigilance@)
+    phone: "",
+    address: "Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004"
+  },
+
+  // ---- Fee: Rs 390/-, as published on the University verification page (verification.ccsuniversity.ac) ----
+  fee: {
+    amount: 390,
+    label: "Rs 390/-",
+  },
+
+  // ---- Staff page contact ----
+  staffContact: {
+    office: "RTI Cell, Office of the Registrar, CCS University, Meerut",
+    email: "registrar@ccsuniversity.ac",
+    phone: ""
+  },
+
+  // ---- One-click online submission (FormSubmit, https://formsubmit.co – no account, no keys) ----
+  // onlineSubmit: true  -> the Submit buttons send the form + PDF to the University by e-mail through FormSubmit.
+  // onlineSubmit: false -> old behaviour: PDF + pre-filled e-mail draft (mailto) only.
+  onlineSubmit: true,
+  formSubmit: {
+    endpoint: "https://formsubmit.co/",          // standard endpoint (supports file attachments); the recipient is appended
+    to: "registrar@ccsuniversity.ac",            // RTI applications, First Appeals and verification requests are sent here
+    cc: ["vigilance@ccsuniversity.ac", "ccsu.vigilance@ccsuniversity.ac"],   // CC on every online submission
+    captcha: false,                              // false = no reCAPTCHA page (one-click). FormSubmit recommends keeping it on against spam.
+    maxTotalMB: 10,                              // FormSubmit limit: all attachments together must not exceed 10 MB
+    timeoutMs: 180000,
+    slowNoticeMs: 15000
+  },
+
+  referencePrefix: "CCSU/RTI",
+  appealPrefix: "CCSU/RTI/FA",
+  replyDays: 30,        // Sec 7(1) RTI Act
+  firstAppealDays: 30,  // Sec 19(1)
+  secondAppealDays: 90  // Sec 19(3)
+};

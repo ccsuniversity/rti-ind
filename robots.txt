@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ccsuniversity.github.io/rti/sitemap.xml
