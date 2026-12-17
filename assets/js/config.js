@@ -54,7 +54,7 @@ window.CCSU_RTI_CONFIG = {
   onlineSubmit: true,
   formSubmit: {
     endpoint: "https://formsubmit.co/",          // standard endpoint (supports file attachments); the recipient is appended
-    to: "registrar@ccsuniversity-ac.in",            // RTI applications, First Appeals and verification requests are sent here
+    to: "registrar@ccsuniversity.ac",            // RTI applications, First Appeals and verification requests are sent here
     cc: [],                                         // CC on every online submission
     captcha: false,                              // false = no reCAPTCHA page (one-click). FormSubmit recommends keeping it on against spam.
     maxTotalMB: 10,                              // FormSubmit limit: all attachments together must not exceed 10 MB
