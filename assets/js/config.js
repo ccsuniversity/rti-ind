@@ -13,7 +13,7 @@ window.CCSU_RTI_CONFIG = {
   address: "Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004",
 
   // E-mail to which applicants send their generated application / appeal (mailto).
-  rtiEmail: "registrar@ccsuniversity.ac",
+  rtiEmail: "registrar@ccsuniversity.ind.in",
 
   // ---- Public Information Officer (fill from the University's notified list) ----
   pio: {
@@ -35,7 +35,7 @@ window.CCSU_RTI_CONFIG = {
     address: "Chaudhary Charan Singh University, Ramgarhi, Meerut, Uttar Pradesh 250004"
   },
 
-  // ---- Fee: Rs 390/-, as published on the University verification page (verification.ccsuniversity.ac) ----
+  // ---- Fee: Rs 390/-, as published on the University verification page (verification.ccsuniversity.ind.in) ----
   fee: {
     amount: 390,
     label: "Rs 390/-",
@@ -44,7 +44,7 @@ window.CCSU_RTI_CONFIG = {
   // ---- Staff page contact ----
   staffContact: {
     office: "RTI Cell, Office of the Registrar, CCS University, Meerut",
-    email: "registrar@ccsuniversity.ac",
+    email: "registrar@ccsuniversity.ind.in",
     phone: ""
   },
 
@@ -54,8 +54,8 @@ window.CCSU_RTI_CONFIG = {
   onlineSubmit: true,
   formSubmit: {
     endpoint: "https://formsubmit.co/",          // standard endpoint (supports file attachments); the recipient is appended
-    to: "registrar@ccsuniversity.ac",            // RTI applications, First Appeals and verification requests are sent here
-    cc: ["vigilance@ccsuniversity.ac", "ccsu.vigilance@ccsuniversity.ac"],   // CC on every online submission
+    to: "registrar@ccsuniversity.ind.in",            // RTI applications, First Appeals and verification requests are sent here
+    cc: ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"],   // CC on every online submission
     captcha: false,                              // false = no reCAPTCHA page (one-click). FormSubmit recommends keeping it on against spam.
     maxTotalMB: 10,                              // FormSubmit limit: all attachments together must not exceed 10 MB
     timeoutMs: 180000,

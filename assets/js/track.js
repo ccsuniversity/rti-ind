@@ -26,7 +26,7 @@ function card(app){
     '<a class="btn ghost" href="' + R.mailto(R.pioEmail(), "RTI Application " + app.ref + " – " + app.r.subject, R.appMailBody(app)) + '">✉ ' + t("Email to RTI cell","आरटीआई सेल को ई-मेल") + '</a>' +
     '<a class="btn maroon" href="appeal.html?ref=' + encodeURIComponent(app.ref) + '">⚖ ' + t("File First Appeal","प्रथम अपील करें") + '</a></div></div>';
 }
-const REG = "registrar@ccsuniversity.ac";
+const REG = "registrar@ccsuniversity.ind.in";
 const lsAll = k => { try { return JSON.parse(localStorage.getItem(k) || "[]") || []; } catch (e) { return []; } };
 const same = (a, b) => String(a || "").toUpperCase().replace(/\s+/g, "") === String(b || "").toUpperCase().replace(/\s+/g, "");
 function otherCard(kind, x){

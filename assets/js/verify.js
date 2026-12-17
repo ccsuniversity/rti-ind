@@ -6,7 +6,7 @@ const form = $("#verForm"); if (!form) return;
 const KEY = "ccsu_rti_verif_v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) { return []; } };
 const saveAll = v => localStorage.setItem(KEY, JSON.stringify(v));
-const FEE = 390, REG = "registrar@ccsuniversity.ac", WES = ["vigilance@ccsuniversity.ac", "ccsu.vigilance@ccsuniversity.ac"];
+const FEE = 390, REG = "registrar@ccsuniversity.ind.in", WES = ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"];
 const DOCS = { marksheet: "Marksheet", degree: "Degree", transcript: "Transcript" };
 const touched = new Set(), btn = $("#verSubmit");
 const F = n => form.querySelector('[name="' + n + '"]');
@@ -154,9 +154,9 @@ async function buildPdf(v){
   P.kv([["Summary PDF", R.pdfName(v.ref)]].concat((v.files || []).map(f => [f.label, f.name + " (" + fmtKB(f.size) + ")"])));
   if (!(v.files || []).length) P.p("No files attached.", { size: 9 });
   P.h2("4. Where to send");
-  if (v.purpose === "wes") P.p("WES: e-mail the transcript, degree and academic records request form to vigilance@ccsuniversity.ac and ccsu.vigilance@ccsuniversity.ac. Electronic transmission is the preferred method of receiving documents from CCSU.");
+  if (v.purpose === "wes") P.p("WES: e-mail the transcript, degree and academic records request form to vigilance@ccsuniversity.ind.in and ccsu.vigilance@ccsuniversity.ind.in. Electronic transmission is the preferred method of receiving documents from CCSU.");
   else { P.p("Send hard copies of the attested documents to: The Registrar, CCS University, Meerut-250004, Uttar Pradesh.");
-    P.p("E-mail degree and marksheet requests to registrar@ccsuniversity.ac."); }
+    P.p("E-mail degree and marksheet requests to registrar@ccsuniversity.ind.in."); }
   P.p("Share the payment details along with the documents to be verified.", { size: 9 });
   P.ensure(20); P.y += 8;
   P.doc.setFont("helvetica","normal"); P.doc.setFontSize(9.5); P.doc.text("Signature: ____________________", P.W - P.M, P.y, { align:"right" });

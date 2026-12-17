@@ -6,8 +6,8 @@
 "use strict";
 const R = window.RTI; if (!R) return;
 const $ = R.$, $$ = R.$$, t = R.t;
-const REG = "registrar@ccsuniversity.ac", CC = ["vigilance@ccsuniversity.ac", "ccsu.vigilance@ccsuniversity.ac"];
-const SITE = "https://ccsuniversity.github.io/rti/";
+const REG = "registrar@ccsuniversity.ind.in", CC = ["vigilance@ccsuniversity.ind.in", "ccsu.vigilance@ccsuniversity.ind.in"];
+const SITE = "https://ccsuniversity.github.io/rti-ind/";
 const EK = "ccsu_rti_emailstep_v1";
 const bi = (en, hi) => '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>';
 const esc = R.esc;
@@ -300,7 +300,7 @@ function emailStep(kind, ack, ref){
       '<a class="btn ghost" id="esGmailBtn" target="_blank" rel="noopener" href="' + esc(gmailLink(c)) + '">' + bi("Open in Gmail", "Gmail में खोलें") + '</a>' +
       '<button type="button" class="btn ghost" id="esCopyBtn">⧉ ' + bi("Copy email details", "ई-मेल विवरण कॉपी करें") + '</button></div>' +
       '<p class="small muted es-copied" id="esCopied" aria-live="polite"></p>' +
-      '<label class="check es-confirm"><input type="checkbox" id="esConfirm"> <span>' + bi("I have emailed my documents and receipt to registrar@ccsuniversity.ac", "मैंने अपने दस्तावेज़ एवं रसीद registrar@ccsuniversity.ac को ई-मेल कर दिए हैं") + '</span></label>' +
+      '<label class="check es-confirm"><input type="checkbox" id="esConfirm"> <span>' + bi("I have emailed my documents and receipt to registrar@ccsuniversity.ind.in", "मैंने अपने दस्तावेज़ एवं रसीद registrar@ccsuniversity.ind.in को ई-मेल कर दिए हैं") + '</span></label>' +
       '<p class="small es-hint" id="esHint"></p>';
     const anchor = $(".btn-row", ack);
     if (anchor) anchor.insertAdjacentElement("beforebegin", box); else ack.appendChild(box);
