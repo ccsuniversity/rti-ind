@@ -7,7 +7,7 @@
 const R = window.RTI; if (!R) return;
 const $ = R.$, $$ = R.$$, t = R.t;
 const REG = "registrar@ccsuniversity.ind.in", CC = ["vigilance@ccsuniversity.ind.in"];
-const SITE = "https://ccsuniversity.github.io/rti-ind/";
+const SITE = "https://ccsuniversityrti.ind.in/";
 const EK = "ccsu_rtiind_emailstep_v1";
 const bi = (en, hi) => '<span class="en">' + en + '</span><span class="hi" lang="hi">' + hi + '</span>';
 const esc = R.esc;

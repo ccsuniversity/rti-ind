@@ -1,9 +1,9 @@
 <p align="center"><img src="assets/img/ccsu-seal-192.png" width="110" alt="CCSU seal"></p>
 <h1 align="center">Online RTI & Document Verification Portal · Chaudhary Charan Singh University, Meerut</h1>
 <p align="center"><b>चौधरी चरण सिंह विश्वविद्यालय, मेरठ — ऑनलाइन आरटीआई एवं दस्तावेज़ सत्यापन पोर्टल</b><br><i>यत्र सत्यस्य परमं निधानम्</i></p>
-<p align="center"><a href="https://ccsuniversity.github.io/rti-ind/"><b>▶ Live site: https://ccsuniversity.github.io/rti-ind/</b></a> · <a href="https://www.ccsuniversity.ind.in">ccsuniversity.ind.in</a> · <a href="https://verification.ccsuniversity.ind.in">verification.ccsuniversity.ind.in</a> · <a href="https://ccsuniversityweb.com">Result Portal</a></p>
+<p align="center"><a href="https://ccsuniversityrti.ind.in/"><b>▶ Live site: https://ccsuniversityrti.ind.in/</b></a> · <a href="https://www.ccsuniversity.ind.in">ccsuniversity.ind.in</a> · <a href="https://verification.ccsuniversity.ind.in">verification.ccsuniversity.ind.in</a> · <a href="https://ccsuniversityweb.com">Result Portal</a></p>
 
-> **Live site (ind.in version):** https://ccsuniversity.github.io/rti-ind/
+> **Live site (ind.in version):** https://ccsuniversityrti.ind.in/
 
 A fully static, bilingual (English / हिन्दी) portal for filing **Right to Information (RTI) applications** and **First Appeals** to Chaudhary Charan Singh University (CCSU), Meerut, under the RTI Act, 2005, plus a **Document Verification** section for marksheets, degrees, transcripts and WES. It runs on **GitHub Pages** with no backend, database or sign-up. One-click online submission is relayed to the University's e-mail by [FormSubmit](https://formsubmit.co) (no account or keys).
 
