@@ -5,7 +5,7 @@
 
 > **Live site (ind.in version):** https://ccsuniversityrti.ind.in/
 
-A fully static, bilingual (English / हिन्दी) portal for filing **Right to Information (RTI) applications** and **First Appeals** to Chaudhary Charan Singh University (CCSU), Meerut, under the RTI Act, 2005, plus a **Document Verification** section for marksheets, degrees, transcripts and WES. It runs on **GitHub Pages** with no backend, database or sign-up. One-click online submission is relayed to the University's e-mail by [FormSubmit](https://formsubmit.co) (no account or keys).
+A fully static, bilingual (English / हिन्दी) portal for filing **Right to Information (RTI) applications** and **First Appeals** to Chaudhary Charan Singh University (CCSU), Meerut, under the RTI Act, 2005, plus a **Document Verification** section for marksheets, degrees, transcripts and WES. It runs on **GitHub Pages** with no backend, database or sign-up. One-click online submission is delivered to the University's e-mail by a Google Apps Script web app.
 
 ## Pages
 
@@ -22,21 +22,16 @@ A fully static, bilingual (English / हिन्दी) portal for filing **Rig
 
 **On submit** the browser generates a reference number (`CCSU/RTI/YYYY/MMDD####`, appeals `CCSU/RTI/FA/…`, verification `CCSU/VER/…`) and a PDF (an acknowledgement slip plus the full application, titled "Application under the RTI Act, 2005") using a locally vendored [jsPDF 4.2.1](assets/js/vendor/) (MIT). It then offers **Download PDF** and a prefilled **mailto:** draft. A copy is kept in `localStorage`. Verification e-mails go to registrar@ccsuniversity.ind.in for general requests, and to vigilance@ccsuniversity.ind.in for WES.
 
-## One-click online submission (FormSubmit)
+## One-click online submission (Google Apps Script)
 
-The buttons **Submit RTI online**, **Submit First Appeal online** and **Submit verification request online** send the submission straight to the University:
+The buttons **Submit RTI online**, **Submit First Appeal online** and **Submit verification request online** send the submission straight to the University through a Google Apps Script web app deployed from the University's Google account:
 
-- The browser builds a `multipart/form-data` POST to `https://formsubmit.co/registrar@ccsuniversity.ac` containing the form fields (readable labels), `_subject` (e.g. `Online RTI Application – CCSU/RTI/2026/XXXXXXXX`), `_template=table`, `_captcha=false`, `_replyto=<applicant e-mail>`, an empty honeypot `_honey`, `_url`, and the generated PDF as `attachment`. On the RTI form the uploaded supporting PDF (max 2 MB) is attached too. First Appeals and verification requests (general and WES) also go to registrar@ccsuniversity.ac, with no CC. The Document Verification form has upload fields: **Marksheet (compulsory)**, Degree (optional), Other letters / documents (optional, multiple files) and **Payment receipt for Rs 390/- (compulsory)**. Files must be PDF, JPG or PNG, at most 2 MB each and 8 MB for all uploads together; they are kept on the device across refreshes (IndexedDB), combined with the summary PDF into one bundled PDF that is attached to the e-mail, and their filenames are listed in both the e-mail ("Attached Files") and the summary PDF.
-- The random reference number, the automatic PDF download and the acknowledgement page are unchanged. The acknowledgement shows a spinner while sending, then either “Your RTI has been emailed to the University (registrar@, with vigilance@ in CC)” or an error with **Retry online submission**. The pre-filled **Email** (mailto) button stays as a fallback.
+- The browser sends a JSON `POST` (`Content-Type: text/plain;charset=utf-8`, which avoids a CORS preflight) to the Apps Script web app URL set in `formSubmit.endpoint` (`assets/js/config.js`). The JSON contains `portal` (`ccsuniversityrti.ind.in`), `formType` (`RTI Application`, `First Appeal` or `Document Verification`), `ref`, `subject` (e.g. `Online RTI Application – CCSU/RTI/2026/XXXXXXXX`), `to` (the University's backend recipient mailbox, set in `formSubmit.to`), `cc` (empty, no CC), `replyTo` (the applicant's e-mail), `fields` (readable `[label, value]` pairs) and `attachment` (`{ filename, mimeType: "application/pdf", base64 }`). The script e-mails the submission with the PDF attached to the backend recipient only, and logs every submission in the University's Google Sheet. The submission counts as successful only when the script answers with JSON `{ "ok": true, ... }`.
+- The Document Verification form has upload fields: **Marksheet (compulsory)**, Degree (optional), Other letters / documents (optional, multiple files) and **Payment receipt for Rs 390/- (compulsory)**. Files must be PDF, JPG or PNG, at most 2 MB each and 8 MB for all uploads together; they are kept on the device across refreshes (IndexedDB), and their filenames are listed in both the e-mail ("Attached Files") and the summary PDF.
+- The random reference number, the automatic PDF download and the acknowledgement page are unchanged. The acknowledgement shows a spinner while sending, then either “Your RTI has been emailed to the University (registrar@ccsuniversity.ind.in, with vigilance@ccsuniversity.ind.in in CC)” or an error with **Retry online submission**. The pre-filled **Email** (mailto) button stays as a fallback.
 - **My Applications** (and the verification list) shows **Submitted online**, **Online submission failed** or **Draft email only** for each item.
-- Why the standard endpoint and not `/ajax/`: FormSubmit's AJAX endpoint is reported not to deliver file attachments, while the standard endpoint does and returns a readable response cross-origin.
-- **Attachment limit:** FormSubmit allows several files per submission, but all attachments together must not exceed **10 MB** ([FormSubmit documentation](https://formsubmit.co/documentation)). The generated PDF is about 0.3 MB and supporting uploads are limited to 2 MB by the form, so normal submissions stay far below this. If attachments would exceed the limit, the extra uploaded files are left out and the e-mail says so.
-- **One bundled PDF attachment:** FormSubmit delivers only one file per `attachment` field, so the browser merges the generated summary PDF and every uploaded document into a single PDF, `<reference>-bundle.pdf` (for example `CCSU-VER-2026-XXXXXXXX-bundle.pdf`), using the locally vendored [pdf-lib](assets/js/vendor/) (MIT), which is loaded only when there are uploads. The summary pages come first, then the pages of each uploaded PDF; JPG/PNG images are placed on labelled A4 pages. An upload that cannot be read (for example a password-protected PDF) is replaced by a note page naming the file, and the e-mail lists it under "Uploaded files not included in the attachment". If the bundle is over 5 MB, images are recompressed; if it is still over 5 MB, the e-mail carries an "Attachment size note". When there are no uploads, the summary PDF itself is attached. The applicant's own PDF download and the compulsory "email your documents" step are unchanged.
-- FormSubmit does not accept submissions from pages opened as local `file://` files; serve the site over http(s).
-
-### One-time activation
-
-The first time anyone submits through FormSubmit to registrar@ccsuniversity.ind.in, FormSubmit sends an **activation e-mail** to **registrar@ccsuniversity.ind.in** with an “Activate Form” link. Someone with access to that mailbox must click it **once**. Until then, submissions are held by FormSubmit and are not delivered (FormSubmit keeps held submissions for 30 days, but **uploaded files are not kept**, so attachments from submissions made before activation can be lost). After activation, submissions and their attachments are delivered normally. Check the spam folder if the activation e-mail does not appear. Changing the recipient address in `config.js` requires activating the new address again.
+- **One bundled PDF attachment:** the browser merges the generated summary PDF and every uploaded document into a single PDF, `<reference>-bundle.pdf` (for example `CCSU-VER-2026-XXXXXXXX-bundle.pdf`), using the locally vendored [pdf-lib](assets/js/vendor/) (MIT), which is loaded only when there are uploads. The summary pages come first, then the pages of each uploaded PDF; JPG/PNG images are placed on labelled A4 pages. An upload that cannot be read (for example a password-protected PDF) is replaced by a note page naming the file, and the e-mail lists it under "Uploaded files not included in the attachment". If the bundle is over 5 MB, images are recompressed; if it is still over 5 MB, the e-mail carries an "Attachment size note". When there are no uploads, the summary PDF itself is sent, still named `<reference>-bundle.pdf`. The base64 encoding is done in chunks so multi-MB PDFs do not overflow the call stack. The applicant's own PDF download and the compulsory "email your documents" step are unchanged.
+- No activation step is needed.
 
 Set `onlineSubmit: false` in `assets/js/config.js` to switch online submission off and go back to PDF + mailto only.
 
@@ -52,17 +47,17 @@ Edit only this file. Keep the quotes, and leave a value `""` until it is notifie
 | `fee.amount`, `fee.label` | `390`, `Rs 390/-` | Fee shown on the RTI form, as published on verification.ccsuniversity.ind.in |
 | `staffContact` | RTI Cell, registrar@ccsuniversity.ind.in | Staff page contact |
 | `onlineSubmit` | `true` | `false` turns off online submission (PDF + mailto only) |
-| `formSubmit.endpoint` | `https://formsubmit.co/` | FormSubmit endpoint |
-| `formSubmit.to` | registrar@ccsuniversity.ac | Recipient of online submissions |
+| `formSubmit.endpoint` | Google Apps Script web app `/exec` URL | Endpoint that receives online submissions |
+| `formSubmit.to` | the University's backend recipient mailbox (not shown on the site) | Recipient of online submissions |
 | `formSubmit.cc` | empty (no CC) | CC list for online submissions |
-| `formSubmit.captcha` | `false` | `true` adds FormSubmit's reCAPTCHA page |
+| `formSubmit.captcha` | `false` | unused (kept for compatibility) |
 | `formSubmit.bundleMaxMB` | `5` (default when not set) | Size above which images in the bundled PDF are recompressed |
 
 ## Deploy
 GitHub Pages serves this repo from the `main` branch, root folder (`.nojekyll` included). There is no build step, so a push to `main` goes live within about a minute. To preview locally, run `python3 -m http.server` in the parent folder and open `http://localhost:8000/rti-ind/`. PDF generation needs http(s), not `file://`.
 
 ## Privacy
-Drafts and saved copies stay in the applicant's browser (`localStorage`). This ind.in version uses its own browser storage (keys starting `ccsu_rtiind_` and the IndexedDB database `ccsu_rtiind_files_v1`), separate from the original portal at https://ccsuniversityrti.com/. When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are relayed through FormSubmit (formsubmit.co) to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
+Drafts and saved copies stay in the applicant's browser (`localStorage`). This ind.in version uses its own browser storage (keys starting `ccsu_rtiind_` and the IndexedDB database `ccsu_rtiind_files_v1`), separate from the original portal at https://ccsuniversityrti.com/. When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are sent through the University's Google Apps Script web app to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
 
 ## Sources
 | Fact used in the portal | Source |
