@@ -61,7 +61,7 @@ Edit only this file. Keep the quotes, and leave a value `""` until it is notifie
 GitHub Pages serves this repo from the `main` branch, root folder (`.nojekyll` included). There is no build step, so a push to `main` goes live within about a minute. To preview locally, run `python3 -m http.server` in the parent folder and open `http://localhost:8000/rti-ind/`. PDF generation needs http(s), not `file://`.
 
 ## Privacy
-Drafts and saved copies stay in the applicant's browser (`localStorage`). This ind.in version uses its own browser storage (keys starting `ccsu_rtiind_` and the IndexedDB database `ccsu_rtiind_files_v1`), separate from the original portal at https://ccsuniversity.github.io/rti/, even though both are served from ccsuniversity.github.io. When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are relayed through FormSubmit (formsubmit.co) to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
+Drafts and saved copies stay in the applicant's browser (`localStorage`). This ind.in version uses its own browser storage (keys starting `ccsu_rtiind_` and the IndexedDB database `ccsu_rtiind_files_v1`), separate from the original portal at https://ccsuniversityrti.com/. When the applicant clicks **Submit online**, the submission and its PDF (plus the RTI supporting document, if uploaded) are relayed through FormSubmit (formsubmit.co) to the University's e-mail. The `mailto:` fallback and printed copies by post remain available.
 
 ## Sources
 | Fact used in the portal | Source |
